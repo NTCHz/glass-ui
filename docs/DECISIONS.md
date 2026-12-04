@@ -197,3 +197,12 @@ Every slot with a fill, shadow, `fixed`, `sticky`, arrow or floating action was 
 - Resting border `foreground/25` → `/50` (hover `/65`). The old edge failed WCAG 1.4.11 (3:1 for control boundaries) against the card it sits on: 1.72:1 light / 2.15:1 dark. Now, border alpha-blended in sRGB over `--field`, against `--card`: 3.74:1 light / 5.10:1 dark (hover 5.95 / 7.52). `/40` was tried and fails in light (2.83:1).
 - `Field` horizontal rows drop the `mt-px` nudge on checkbox/radio: it centred an 18px control on the 20px `FieldTitle` line; at 20px it put the control 1px low. Measured offset now 0px.
 - Checked fill and mark colours are unchanged (`primary` / `primary-foreground`), so their text-contrast pair is unchanged.
+
+## 2026-12-04 — calendar: iOS-style header, today marker, selected glow
+
+- Header: month label left, `text-base`; prev/next grouped at the end in `accent-foreground`. Weekday names `0.6875rem` semibold uppercase.
+- Today no longer gets the `accent` fill, which read as a second selection next to a selected day. It is `accent-foreground` semibold text plus a 4px dot (`bg-current`, so it turns white on a selected today). `primary` was rejected as the today text colour: 3.69:1 on the dark card. `accent-foreground` on `--card`: 7.82:1 light / 8.71:1 dark; on the `accent` range band: 6.78 / 6.97.
+- Selected single day and range ends take the `Button` default shadow (inset highlights plus a `--primary` glow) so a selection looks like the primary button. Fill and text colours unchanged.
+- Numbers are against `--card`; inside a `PopoverContent` the calendar is transparent on `glass-thick`, treated as the card colour (blur ignored), like the other text pairs on glass.
+- The calendar docs demo gains a date picker: outline `Button` trigger + `PopoverContent` (`w-auto p-1`) that closes on pick.
+- `--cell-radius` is `calc(infinity*1px)`, the same value as `rounded-full`, not `9999px`. The day `Button` is `rounded-full` (≈3.36e7px) and the edge-column rules set one side to `--cell-radius`; with corners that far apart, CSS scales every radius by the same factor (corner overlap rule) and the `9999px` side came out square. Measured on a selected Saturday: `3.35544e+07px 9999px 9999px 3.35544e+07px` before, one value on all corners after.

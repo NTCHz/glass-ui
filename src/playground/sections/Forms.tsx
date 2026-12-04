@@ -4,6 +4,7 @@ import {
   AlignRightIcon,
   ArrowUpIcon,
   BoldIcon,
+  CalendarIcon,
   CopyIcon,
   ItalicIcon,
   SearchIcon,
@@ -12,6 +13,7 @@ import {
 import { useState, type FC } from "react";
 import type { DateRange } from "react-day-picker";
 
+import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -59,6 +61,11 @@ import {
   NativeSelect,
   NativeSelectOption,
 } from "@/components/ui/native-select";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Slider } from "@/components/ui/slider";
 import { Toggle } from "@/components/ui/toggle";
@@ -433,6 +440,8 @@ export const ComboboxDemo: FC = () => (
 
 export const CalendarDemo: FC = () => {
   const [day, setDay] = useState<Date | undefined>(new Date());
+  const [due, setDue] = useState<Date | undefined>();
+  const [dueOpen, setDueOpen] = useState(false);
   const [range, setRange] = useState<DateRange | undefined>(() => {
     const now = Date.now();
     return { from: new Date(now + 2 * DAY_MS), to: new Date(now + 6 * DAY_MS) };
@@ -450,6 +459,31 @@ export const CalendarDemo: FC = () => {
         onSelect={setRange}
         labels={{ labelNav: () => "Range calendar navigation" }}
       />
+      <Popover open={dueOpen} onOpenChange={setDueOpen}>
+        <PopoverTrigger
+          render={<Button variant="outline" className="w-52 justify-start" />}
+        >
+          <CalendarIcon data-icon="inline-start" />
+          {due ? (
+            due.toLocaleDateString(undefined, { dateStyle: "medium" })
+          ) : (
+            <span className="text-muted-foreground">Pick a due date</span>
+          )}
+        </PopoverTrigger>
+        <PopoverContent className="w-auto p-1" align="start">
+          <Calendar
+            mode="single"
+            required
+            selected={due}
+            defaultMonth={due}
+            onSelect={date => {
+              setDue(date);
+              setDueOpen(false);
+            }}
+            labels={{ labelNav: () => "Due date calendar navigation" }}
+          />
+        </PopoverContent>
+      </Popover>
     </Section>
   );
 };
