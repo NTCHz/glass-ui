@@ -69,6 +69,7 @@ function Dock({
   magnify = 1.6,
   orientation = "horizontal",
   style,
+  children,
   ...props
 }: DockProps) {
   const [root, setRoot] = React.useState<HTMLDivElement | null>(null);
@@ -86,12 +87,23 @@ function Dock({
         }) as React.CSSProperties
       }
       className={cn(
-        "group/dock inline-flex items-end gap-2 rounded-[calc(var(--dock-size)*0.5+0.5rem)] glass p-2",
-        vertical && "flex-col items-start",
+        "group/dock relative isolate inline-flex items-end gap-2 rounded-[calc(var(--dock-size)*0.5+0.5rem)] p-2",
+        // fixed cross size: a magnified item overflows the bar instead of stretching it
+        vertical
+          ? "w-[calc(var(--dock-size)+1rem)] flex-col items-start"
+          : "h-[calc(var(--dock-size)+1rem)]",
         className
       )}
       {...props}
-    />
+    >
+      {/* the material is a layer behind the items, not the root: a backdrop-filter on the root would be the backdrop root of the item labels, which sit outside the bar and would then blur nothing */}
+      <span
+        aria-hidden
+        data-slot="dock-glass"
+        className="absolute inset-0 -z-10 rounded-[inherit] glass"
+      />
+      {children}
+    </ToolbarPrimitive.Root>
   );
 }
 
@@ -122,7 +134,7 @@ function DockItem({
       {children}
       <span
         aria-hidden
-        className="pointer-events-none absolute bottom-full mb-2 rounded-md bg-popover px-2 py-0.5 text-xs font-medium whitespace-nowrap text-popover-foreground opacity-0 shadow-md transition-opacity duration-150 group-hover/dock-item:opacity-100 group-focus-visible/dock-item:opacity-100 group-data-[orientation=vertical]/dock:top-1/2 group-data-[orientation=vertical]/dock:bottom-auto group-data-[orientation=vertical]/dock:left-full group-data-[orientation=vertical]/dock:mb-0 group-data-[orientation=vertical]/dock:ml-3 group-data-[orientation=vertical]/dock:-translate-y-1/2"
+        className="pointer-events-none absolute bottom-full mb-2 rounded-full glass-thick px-3 py-1 text-xs font-medium whitespace-nowrap text-foreground opacity-0 transition-opacity duration-150 group-hover/dock-item:opacity-100 group-focus-visible/dock-item:opacity-100 group-data-[orientation=vertical]/dock:top-1/2 group-data-[orientation=vertical]/dock:bottom-auto group-data-[orientation=vertical]/dock:left-full group-data-[orientation=vertical]/dock:mb-0 group-data-[orientation=vertical]/dock:ml-3 group-data-[orientation=vertical]/dock:-translate-y-1/2"
       >
         {label}
       </span>

@@ -176,7 +176,7 @@ export const Carousels: FC = () => (
     title="Carousel · Aspect Ratio"
     note="Glass arrows and page dots float over the media."
   >
-    <Carousel className="w-full max-w-md">
+    <Carousel className="w-full max-w-md glass-stage">
       <CarouselContent>
         {SLIDES.map(slide => (
           <CarouselItem key={slide.label}>
