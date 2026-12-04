@@ -3,12 +3,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const toggleVariants = cva(
-  "group/toggle inline-flex items-center justify-center gap-1 rounded-full border border-transparent text-sm font-medium whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow,scale] duration-300 ease-(--ease-spring) outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-lift motion-reduce:transition-none dark:aria-invalid:ring-destructive/40 dark:aria-pressed:bg-[oklch(1_0_0/0.16)] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/toggle inline-flex items-center justify-center gap-1 rounded-full border border-transparent text-sm font-medium whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow,scale] duration-300 ease-(--ease-spring) outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-lift motion-reduce:transition-none dark:aria-invalid:ring-destructive/40 dark:aria-pressed:bg-[oklch(1_0_0/0.16)] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-transparent",
+        default: "bg-transparent hover:bg-secondary",
         outline: "border-border bg-card hover:bg-secondary",
+        glass:
+          "glass text-foreground aria-pressed:bg-primary aria-pressed:bg-none aria-pressed:text-primary-foreground dark:aria-pressed:bg-primary",
       },
       size: {
         default:

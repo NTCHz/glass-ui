@@ -590,5 +590,23 @@ export const PaginationSection: FC = () => (
         </PaginationItem>
       </PaginationContent>
     </Pagination>
+    <Pagination aria-label="pagination, glass">
+      <PaginationContent variant="glass">
+        <PaginationItem>
+          <PaginationPrevious href="#pagination" />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#pagination" isActive>
+            1
+          </PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#pagination">2</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext href="#pagination" />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
   </Section>
 );

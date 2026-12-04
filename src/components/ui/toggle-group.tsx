@@ -40,7 +40,9 @@ function ToggleGroup({
       data-orientation={orientation}
       style={{ "--gap": spacing } as React.CSSProperties}
       className={cn(
-        "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-[spacing=0]:rounded-full data-[spacing=0]:bg-secondary data-[spacing=0]:p-0.5 data-vertical:flex-col data-vertical:items-stretch data-vertical:data-[spacing=0]:rounded-[20px]",
+        "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-[spacing=0]:rounded-full data-vertical:flex-col data-vertical:items-stretch data-vertical:data-[spacing=0]:rounded-[20px]",
+        spacing === 0 &&
+          (variant === "glass" ? "glass p-1" : "bg-secondary p-0.5"),
         className
       )}
       {...props}
@@ -62,6 +64,10 @@ function ToggleGroupItem({
   ...props
 }: TogglePrimitive.Props & VariantProps<typeof toggleVariants>) {
   const context = React.useContext(ToggleGroupContext);
+  // a segmented glass group is one pane: glass items inside it would each blur again and seam against the track
+  const requested = context.variant || variant;
+  const itemVariant =
+    requested === "glass" && context.spacing === 0 ? "default" : requested;
 
   return (
     <TogglePrimitive
@@ -72,7 +78,7 @@ function ToggleGroupItem({
       className={cn(
         "shrink-0 focus:z-10 focus-visible:z-10",
         toggleVariants({
-          variant: context.variant || variant,
+          variant: itemVariant,
           size: context.size || size,
         }),
         "group-data-[spacing=0]/toggle-group:border-transparent group-data-[spacing=0]/toggle-group:bg-transparent group-data-[spacing=0]/toggle-group:hover:bg-transparent group-data-[spacing=0]/toggle-group:aria-pressed:bg-card dark:group-data-[spacing=0]/toggle-group:aria-pressed:bg-[oklch(1_0_0/0.16)]",

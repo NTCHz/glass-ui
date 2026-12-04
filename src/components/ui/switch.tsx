@@ -22,7 +22,7 @@ function Switch({
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="pointer-events-none block rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.18),0_0_0_0.5px_rgb(0_0_0/0.04)] transition-[translate,width] duration-400 ease-(--ease-spring) group-data-[size=default]/switch:h-6 group-data-[size=default]/switch:w-6 group-data-[size=default]/switch:group-active/switch:w-7 group-data-[size=sm]/switch:size-4 motion-reduce:transition-none group-data-[size=default]/switch:data-checked:translate-x-5 group-data-[size=default]/switch:group-active/switch:data-checked:translate-x-4 group-data-[size=sm]/switch:data-checked:translate-x-3"
+        className="pointer-events-none block rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.18),0_0_0_0.5px_rgb(0_0_0/0.04)] transition-[translate,width,scale,background-color] duration-400 ease-(--ease-spring) group-data-[size=default]/switch:h-6 group-data-[size=default]/switch:w-6 group-data-[size=sm]/switch:size-4 group-[:active:not([data-disabled])]/switch:scale-110 group-[:active:not([data-disabled])]/switch:glass-clear group-data-[size=default]/switch:group-[:active:not([data-disabled])]/switch:w-7 motion-reduce:transition-none group-data-[size=default]/switch:data-checked:translate-x-5 group-data-[size=sm]/switch:data-checked:translate-x-3 group-data-[size=default]/switch:group-[:active:not([data-disabled])]/switch:data-checked:translate-x-4"
       />
     </SwitchPrimitive.Root>
   );

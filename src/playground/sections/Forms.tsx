@@ -142,6 +142,12 @@ export const ToggleDemo: FC = () => (
     </Toggle>
     <Toggle size="sm">Small</Toggle>
     <Toggle disabled>Disabled</Toggle>
+    <Toggle variant="glass" aria-label="Bold" defaultPressed>
+      <BoldIcon />
+    </Toggle>
+    <Toggle variant="glass" aria-label="Italic">
+      <ItalicIcon />
+    </Toggle>
   </Section>
 );
 
@@ -161,6 +167,16 @@ export const ToggleGroupDemo: FC = () => (
       <ToggleGroupItem value="right" aria-label="Align right">
         <AlignRightIcon />
       </ToggleGroupItem>
+    </ToggleGroup>
+    <ToggleGroup
+      variant="glass"
+      spacing={0}
+      defaultValue={["day"]}
+      aria-label="Range"
+    >
+      <ToggleGroupItem value="day">Day</ToggleGroupItem>
+      <ToggleGroupItem value="week">Week</ToggleGroupItem>
+      <ToggleGroupItem value="month">Month</ToggleGroupItem>
     </ToggleGroup>
     <ToggleGroup multiple defaultValue={["bold"]} aria-label="Text style">
       <ToggleGroupItem value="bold" aria-label="Bold">

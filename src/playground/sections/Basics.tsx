@@ -151,6 +151,10 @@ export const Toggles: FC = () => (
         <Switch id="t-sm" size="sm" />
         <Label htmlFor="t-sm">Small</Label>
       </div>
+      <div className="flex items-center gap-3">
+        <Switch id="t-off" defaultChecked disabled />
+        <Label htmlFor="t-off">Disabled</Label>
+      </div>
     </div>
     <div className="flex w-full flex-wrap items-center gap-4">
       <Tabs defaultValue="week">
