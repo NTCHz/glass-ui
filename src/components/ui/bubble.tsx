@@ -85,7 +85,7 @@ function BubbleContent({
 }
 
 const bubbleReactionsVariants = cva(
-  "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-card px-2 py-0.5 text-sm tabular-nums ring-1 ring-border has-[button]:p-0",
+  "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full glass px-2 py-0.5 text-sm tabular-nums has-[button]:p-0",
   {
     variants: {
       side: {
